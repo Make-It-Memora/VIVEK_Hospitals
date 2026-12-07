@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Vivek Hospitals, Guntur, or send an enquiry through WhatsApp.">
+    <title>Vivek Hospitals|Guntur</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html"><span class="brand-symbol">✚</span><span
+                    class="brand-copy"><strong>VIVEK</strong><small>HOSPITALS</small></span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation"
+                aria-expanded="false"><span></span><span></span><span></span></button>
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a><a href="doctors.html">Our Doctors</a><a
+                    href="specialities.html">Specialities</a><a href="about.html">About</a><a class="active"
+                    href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">CONTACT INFORMATION</span>
+                <h1>Connect With Our Hospital</h1>
+                <p>Reach out to us for general enquiries and appointment requests.</p>
+            </div>
+        </section>
+
+        <section class="section contact-information">
+            <div class="container">
+                <div class="contact-card-grid">
+                    <article class="contact-card">
+                        <div class="contact-card-icon">⌖</div>
+                        <h3>Our Location</h3>
+                        <p>Vivek Hospitals<br>Guntur, Andhra Pradesh, India</p>
+                        <a class="text-link"
+                            href="https://www.google.com/maps/search/?api=1&query=Meenakshi+Eye+and+Test+Tube+Baby+Center+Guntur"
+                            target="_blank" rel="noopener noreferrer">Get Directions →</a>
+                    </article>
+
+                    <article class="contact-card">
+                        <div class="contact-card-icon">☎</div>
+                        <h3>Call Us</h3>
+                        <p>Our official contact number will be displayed after confirmation by hospital management.</p>
+                        <span class="muted-note">Official number to be added</span>
+                    </article>
+
+                    <article class="contact-card">
+                        <div class="contact-card-icon">☏</div>
+                        <h3>WhatsApp Enquiry</h3>
+                        <p>Send general enquiries and appointment requests through WhatsApp.</p>
+                        <a class="text-link" id="contactWhatsAppLink" href="#">Chat on WhatsApp →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section soft-section" id="enquiry">
+            <div class="container enquiry-layout">
+                <div class="enquiry-intro">
+                    <span class="eyebrow">PATIENT ENQUIRY</span>
+                    <h2>How Can We Help You?</h2>
+                    <p>
+                        Complete the form with your contact details and enquiry.
+                        When you submit it, WhatsApp will open with your message
+                        ready to send to the hospital.
+                    </p>
+
+                    <div class="privacy-note">
+                        <span>ⓘ</span>
+                        <p>Your information is placed into a WhatsApp message. This website does not save form
+                            submissions.</p>
+                    </div>
+
+                    <div class="urgent-note">
+                        <strong>Important</strong>
+                        <p>Do not use this form or WhatsApp for medical emergencies. Contact local emergency services or
+                            seek immediate medical care.</p>
+                    </div>
+                </div>
+
+                <form class="enquiry-form" id="patientEnquiryForm">
+                    <h3>Send Your Enquiry</h3>
+                    <p class="form-description">Please complete all required fields.</p>
+
+                    <div class="form-group">
+                        <label for="patientName">Full Name *</label>
+                        <input type="text" id="patientName" name="patientName" placeholder="Enter your full name"
+                            maxlength="80" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patientPhone">Mobile Number *</label>
+                        <input type="tel" id="patientPhone" name="patientPhone" placeholder="Enter your mobile number"
+                            maxlength="20" autocomplete="tel" required>
+                    </div>
+                    <div>
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="age" placeholder="Enter your age" min="0" max="150"
+                            required>
+                    </div>
+                    <div>
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select your gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="enquiryType">Department / Enquiry Type *</label>
+                        <select id="enquiryType" name="enquiryType" required>
+                            <option value="">Select an option</option>
+                            <option value="Eye Care">Eye Care</option>
+                            <option value="Gynecology">Gynecology</option>
+                            <option value="Fertility Care">Fertility Care</option>
+                            <option value="IVF / Test Tube Baby Enquiry">IVF / Test Tube Baby Enquiry</option>
+                            <option value="Appointment Request">Appointment Request</option>
+                            <option value="General Enquiry">General Enquiry</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patientMessage">Your Enquiry *</label>
+                        <textarea id="patientMessage" name="patientMessage" rows="5" maxlength="1000"
+                            placeholder="Briefly describe what you would like to enquire about. Please avoid sharing sensitive medical records here."
+                            required></textarea>
+                    </div>
+
+                    <label class="consent-row">
+                        <input type="checkbox" id="privacyConsent" required>
+                        <span>I agree to open WhatsApp with the details I have entered and send the enquiry to the
+                            hospital.</span>
+                    </label>
+
+                    <button type="submit" class="button button-primary form-submit">
+                        Continue to WhatsApp <span>→</span>
+                    </button>
+
+                    <p class="form-footnote">WhatsApp will open in a new tab. You must review and press Send there.</p>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div><a class="brand footer-brand" href="index.html"><span class="brand-symbol">✚</span><span
+                        class="brand-copy"><strong>VIVEK</strong><small>HOSPITALS</small></span></a>
+                <p class="footer-description">1st Street,1st Road- 001,Guntur,<br>Andhra Pradesh,<br> India.<br>Contact:
+                    +91 9876543210</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3><a href="index.html">Home</a><a href="doctors.html">Our Doctors</a><a
+                    href="specialities.html">Specialities</a><a href="about.html">About</a><a
+                    href="contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">© 2026 VIVEK HOSPITALS. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <a class="floating-whatsapp" id="floatingWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+        aria-label="WhatsApp enquiry"><span>✆</span></a>
+    <script src="script.js"></script>
+</body>
+
+</html>
