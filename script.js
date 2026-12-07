@@ -1,149 +1,94 @@
 
-/* =========================================
-   MEENAKSHI HOSPITAL WEBSITE
-   Complete JavaScript
-========================================= */
-
-
-/* 1. HOSPITAL WHATSAPP NUMBER */
-
-// Replace with the hospital's official WhatsApp number.
-// India example format: 91XXXXXXXXXX
-// Use country code and digits only.
-// Do not use +, spaces or hyphens.
-
-const HOSPITAL_WHATSAPP = "917815821454";
-
-
-/* 2. CREATE WHATSAPP LINK */
-
-function createWhatsAppLink(message) {
-    const encodedMessage = encodeURIComponent(message);
-
-    return `https://wa.me/${HOSPITAL_WHATSAPP}?text=${encodedMessage}`;
-}
-
-
-/* 3. CHECK WHATSAPP NUMBER */
-
-function isWhatsAppNumberConfigured() {
-    return /^\d{8,15}$/.test(HOSPITAL_WHATSAPP);
-}
-
-
-/* 4. INITIALIZE WEBSITE */
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    /* MOBILE NAVIGATION */
+    // =====================================
+    // 1. HOSPITAL WHATSAPP NUMBER
+    // =====================================
+
+    const HOSPITAL_WHATSAPP = "917815821454";
+
+    // Replace with the hospital's actual WhatsApp number.
+    // Example: 919876543210
+
+
+    // =====================================
+    // 2. WHATSAPP HELPER FUNCTIONS
+    // =====================================
+
+    function isWhatsAppNumberConfigured() {
+        return /^\d{10,15}$/.test(HOSPITAL_WHATSAPP);
+    }
+
+    function createWhatsAppLink(message) {
+        return "https://wa.me/" +
+            HOSPITAL_WHATSAPP +
+            "?text=" +
+            encodeURIComponent(message);
+    }
+
+
+    // =====================================
+    // 3. MOBILE NAVIGATION
+    // =====================================
 
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
 
     if (menuToggle && mainNav) {
-
         menuToggle.addEventListener("click", function () {
+            mainNav.classList.toggle("active");
 
-            const isOpen = mainNav.classList.toggle("open");
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
-
-            menuToggle.setAttribute(
-                "aria-label",
-                isOpen ? "Close navigation" : "Open navigation"
-            );
-
+            const isOpen = mainNav.classList.contains("active");
+            menuToggle.setAttribute("aria-expanded", isOpen);
         });
-
-
-        // Close mobile menu after clicking a navigation link
-
-        const navLinks = mainNav.querySelectorAll("a");
-
-        navLinks.forEach(function (link) {
-
-            link.addEventListener("click", function () {
-
-                mainNav.classList.remove("open");
-
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.setAttribute("aria-label", "Open navigation");
-
-            });
-
-        });
-
-
-        // Close mobile menu when switching to desktop width
-
-        window.addEventListener("resize", function () {
-
-            if (window.innerWidth > 760) {
-
-                mainNav.classList.remove("open");
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-            }
-
-        });
-
     }
 
 
-    /* GENERAL WHATSAPP MESSAGE */
+    // =====================================
+    // 4. FLOATING WHATSAPP ICON
+    // =====================================
 
-    const generalMessage =
-        "Hello Meenakshi Eye and Test Tube Baby Center. I would like to make an enquiry.";
-
-
-    /* WHATSAPP BUTTONS */
-
-    // Floating WhatsApp icon redirects to Contact page form
-    const floatingWhatsApp = document.getElementById("floatingWhatsApp");
+    const floatingWhatsApp =
+        document.getElementById("floatingWhatsApp");
 
     if (floatingWhatsApp) {
         floatingWhatsApp.href = "contact.html#enquiry";
         floatingWhatsApp.removeAttribute("target");
     }
 
-    whatsappButtonIds.forEach(function (id) {
 
-        const button = document.getElementById(id);
+    // =====================================
+    // 5. CONTACT WHATSAPP LINK
+    // =====================================
 
-        if (button) {
+    const contactWhatsAppLink =
+        document.getElementById("contactWhatsAppLink");
 
-            if (isWhatsAppNumberConfigured()) {
+    const generalMessage =
+        "Hello Vivek Hospitals, I would like to make an enquiry.";
 
-                button.href = createWhatsAppLink(generalMessage);
-                button.target = "_blank";
-                button.rel = "noopener noreferrer";
+    if (contactWhatsAppLink) {
+        if (isWhatsAppNumberConfigured()) {
+            contactWhatsAppLink.href =
+                createWhatsAppLink(generalMessage);
 
-            } else {
-
-                button.addEventListener("click", function (event) {
-
-                    event.preventDefault();
-
-                    alert(
-                        "The hospital WhatsApp number has not been configured yet. Please contact the website administrator."
-                    );
-
-                });
-
-            }
-
+            contactWhatsAppLink.target = "_blank";
+            contactWhatsAppLink.rel = "noopener noreferrer";
+        } else {
+            contactWhatsAppLink.addEventListener("click", function (event) {
+                event.preventDefault();
+                alert("Please configure the hospital WhatsApp number in script.js.");
+            });
         }
+    }
 
-    });
 
+    // =====================================
+    // 6. PATIENT ENQUIRY FORM
+    // =====================================
 
-    /* PATIENT ENQUIRY FORM */
-
-    const enquiryForm = document.getElementById("patientEnquiryForm");
+    const enquiryForm =
+        document.getElementById("patientEnquiryForm");
 
     if (enquiryForm) {
 
@@ -151,124 +96,107 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
-            const name = document
-                .getElementById("patientName")
-                .value.trim();
+            // Read exact IDs from your contact.html
 
-            const phone = document
-                .getElementById("patientPhone")
-                .value.trim();
+            const patientName =
+                document.getElementById("patientName").value.trim();
 
-            const department = document
-                .getElementById("enquiryType")
-                .value;
+            const patientPhone =
+                document.getElementById("patientPhone").value.trim();
 
-            const patientMessage = document
-                .getElementById("patientMessage")
-                .value.trim();
+            const age =
+                document.getElementById("age").value.trim();
 
-            const consent = document.getElementById("privacyConsent");
+            const gender =
+                document.getElementById("gender").value;
 
-            const status = document.getElementById("formStatus");
+            const enquiryType =
+                document.getElementById("enquiryType").value;
+
+            const patientMessage =
+                document.getElementById("patientMessage").value.trim();
+
+            const privacyConsent =
+                document.getElementById("privacyConsent");
+
+            const formStatus =
+                document.getElementById("formStatus");
 
 
-            // Validate required fields
+            // =====================================
+            // 7. VALIDATION
+            // =====================================
 
-            if (!name || !phone || !department || !patientMessage) {
-
-                if (status) {
-                    status.textContent = "Please complete all required fields.";
-                }
-
+            if (
+                !patientName ||
+                !patientPhone ||
+                !age ||
+                !gender ||
+                !enquiryType ||
+                !patientMessage
+            ) {
+                formStatus.textContent =
+                    "Please fill in all required fields.";
                 return;
             }
 
-
-            // Validate phone number
-
-            const phonePattern = /^[0-9+\-\s()]{7,20}$/;
-
-            if (!phonePattern.test(phone)) {
-
-                if (status) {
-                    status.textContent = "Please enter a valid mobile number.";
-                }
-
+            if (!/^[0-9+\-\s()]{7,20}$/.test(patientPhone)) {
+                formStatus.textContent =
+                    "Please enter a valid mobile number.";
                 return;
             }
 
-
-            // Validate consent
-
-            if (!consent.checked) {
-
-                if (status) {
-                    status.textContent = "Please agree before continuing to WhatsApp.";
-                }
-
+            if (!privacyConsent.checked) {
+                formStatus.textContent =
+                    "Please accept the consent checkbox.";
                 return;
             }
-
-
-            // Check hospital WhatsApp number
 
             if (!isWhatsAppNumberConfigured()) {
-
-                if (status) {
-                    status.textContent =
-                        "Hospital WhatsApp number has not been configured yet.";
-                }
-
-                alert(
-                    "Please configure the hospital's official WhatsApp number in script.js."
-                );
-
+                formStatus.textContent =
+                    "Please configure the hospital WhatsApp number in script.js.";
                 return;
             }
 
 
-            // Prepare the message
+            // =====================================
+            // 8. CREATE WHATSAPP MESSAGE
+            // =====================================
 
             const whatsappMessage =
-                `Hello Meenakshi Eye and Test Tube Baby Center,
+                "Hello Vivek Hospitals,\n" +
+                "I would like to make an enquiry.\n\n" +
 
-I would like to make an enquiry.
+                "PATIENT DETAILS\n" +
+                "------------------------\n" +
+                "Name: " + patientName + "\n" +
+                "Mobile Number: " + patientPhone + "\n" +
+                "Age: " + age + "\n" +
+                "Gender: " + gender + "\n\n" +
 
-Patient Name: ${name}
+                "ENQUIRY DETAILS\n" +
+                "------------------------\n" +
+                "Department: " + enquiryType + "\n" +
+                "Message: " + patientMessage + "\n\n" +
 
-Mobile Number: ${phone}
-
-Department / Enquiry: ${department}
-
-My Enquiry:
-${patientMessage}
-
-Please contact me regarding this enquiry.
-
-Thank you.`;
+                "Thank you.";
 
 
-            // Open WhatsApp in a new tab
+            // =====================================
+            // 9. OPEN WHATSAPP
+            // =====================================
 
-            const whatsappURL = createWhatsAppLink(whatsappMessage);
+            const whatsappURL =
+                createWhatsAppLink(whatsappMessage);
 
-            const whatsappWindow = window.open(
+            window.open(
                 whatsappURL,
                 "_blank",
                 "noopener,noreferrer"
             );
 
-            if (status) {
-
-                if (whatsappWindow) {
-                    status.textContent =
-                        "WhatsApp opened. Please review your message and press Send.";
-                } else {
-                    status.textContent =
-                        "Please allow pop-ups to open WhatsApp, or check your browser's pop-up settings.";
-                }
-
-            }
+            formStatus.textContent =
+                "WhatsApp opened. Please review your details and press Send.";
 
         });
 
