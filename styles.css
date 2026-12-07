@@ -1313,4 +1313,19 @@ a {
     .hero-copy h1 {
         font-size: 40px;
     }
+
+    /* Age and Gender field alignment */
+    .enquiry-form .form-group {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .enquiry-form .form-group input,
+    .enquiry-form .form-group select,
+    .enquiry-form .form-group textarea {
+        width: 100%;
+        box-sizing: border-box;
+    }
 }
